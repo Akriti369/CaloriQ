@@ -70,11 +70,11 @@ def _normalize_food_name(name: str) -> str:
 def load_nutrition_df(csv_path: str | Path = DEFAULT_CSV_PATH) -> pd.DataFrame:
     path = Path(csv_path)
     if not path.exists():
-        raise FileNotFoundError(f"Nutrition CSV nahi mila: {path}")
+        raise FileNotFoundError(f"Nutrition CSV not found: {path}")
 
     df = pd.read_csv(path)
     if "food_name" not in df.columns:
-        raise KeyError(f"'food_name' column nahi mila. Columns: {list(df.columns)}")
+        raise KeyError(f"'food_name' column missing. Found columns: {list(df.columns)}")
 
     df = df.copy()
     df["_key"] = df["food_name"].apply(_normalize_food_name)

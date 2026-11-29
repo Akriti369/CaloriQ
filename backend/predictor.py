@@ -37,7 +37,7 @@ def resolve_model_path() -> Path:
         return found_best[0]
 
     raise FileNotFoundError(
-        "Trained model 'best.pt' nahi mila. Check karein ki models/ ya runs/ mein best.pt maujood hai."
+        "Trained model 'best.pt' not found in models/ or runs/."
     )
 
 

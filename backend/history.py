@@ -1,8 +1,3 @@
-"""
-Scan History Manager
-CaloriQ AI Food Nutrition Scanner
-"""
-
 import json
 from backend.database import db
 
@@ -19,26 +14,7 @@ def _parse_meal_items(raw_items_json):
         return []
 
 
-# ==========================================================
-# SAVE SCAN
-# ==========================================================
-
-def save_scan(
-    image_name,
-    prediction,
-    confidence,
-    nutrition
-):
-    """
-    Save a completed food scan (including multi-item meal breakdown) to SQLite.
-
-    Args:
-        image_name: Uploaded/annotated image filename.
-        prediction: Predicted food or meal label.
-        confidence: Prediction confidence from 0 to 1.
-        nutrition: Nutrition dictionary (may include 'meal_items').
-    """
-
+def save_scan(image_name, prediction, confidence, nutrition):
     if nutrition is None:
         nutrition = {}
 
@@ -66,81 +42,32 @@ def save_scan(
     )
 
 
-# ==========================================================
-# GET SCAN HISTORY
-# ==========================================================
-
 def get_scan_history():
-    """
-    Return all saved scans with parsed 'meal_items' list attached.
-
-    Newest scans are returned first.
-    """
-
     rows = db.get_history()
-    history_records = []
+    records = []
     for row in rows:
         record = dict(row)
         record["meal_items"] = _parse_meal_items(record.get("items_json"))
-        history_records.append(record)
-    return history_records
+        records.append(record)
+    return records
 
 
-# ==========================================================
-# GET SINGLE SCAN
-# ==========================================================
-
-def get_scan_by_id(
-    scan_id
-):
-    """
-    Return one scan by database ID with parsed 'meal_items' list.
-    """
-
+def get_scan_by_id(scan_id):
     row = db.get_scan(scan_id)
     if row is None:
         return None
-
     record = dict(row)
     record["meal_items"] = _parse_meal_items(record.get("items_json"))
     return record
 
 
-# ==========================================================
-# DELETE SCAN
-# ==========================================================
+def delete_scan(scan_id):
+    db.delete_scan(scan_id)
 
-def delete_scan(
-    scan_id
-):
-    """
-    Delete one scan from the database.
-    """
-
-    db.delete_scan(
-        scan_id
-    )
-
-
-# ==========================================================
-# CLEAR ALL HISTORY
-# ==========================================================
 
 def clear_scan_history():
-    """
-    Delete all saved scan records.
-    """
-
     db.clear_history()
 
 
-# ==========================================================
-# TOTAL SCANS
-# ==========================================================
-
 def get_total_scans():
-    """
-    Return the total number of saved scans.
-    """
-
     return db.total_scans()
