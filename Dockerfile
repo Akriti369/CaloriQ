@@ -28,4 +28,4 @@ ENV YOLO_CONFIG_DIR=/tmp/Ultralytics
 EXPOSE 7860
 
 # Single worker + 120s timeout prevents duplicate YOLO model RAM usage and cold-start timeouts
-CMD ["gunicorn", "-w", "1", "-b", "0.0.0.0:7860", "--timeout", "120", "backend.app:app"]
+CMD ["sh", "-c", "gunicorn -w 1 -b 0.0.0.0:${PORT:-7860} --timeout 120 backend.app:app"]
