@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+
+{% block title %}
+FoodScanner | Scan History
+{% endblock %}
+
+{% block content %}
+
+<section class="history-section py-5">
+
+    <div class="container">
+
+        <!-- ==================================================
+             HEADER
+        =================================================== -->
+
+        <div class="d-flex justify-content-between align-items-center
+                    flex-wrap gap-3 mb-5">
+
+            <div>
+
+                <span class="badge bg-success-subtle text-success mb-2">
+                    <i class="bi bi-clock-history"></i>
+                    Your Scans
+                </span>
+
+                <h1 class="fw-bold mb-1">
+                    Scan History
+                </h1>
+
+                <p class="text-secondary mb-0">
+                    Review your previously analyzed foods.
+                </p>
+
+            </div>
+
+
+            <div class="d-flex gap-2">
+
+                <a
+                    href="{{ url_for('main.index') }}"
+                    class="btn btn-success"
+                >
+                    <i class="bi bi-camera"></i>
+                    New Scan
+                </a>
+
+                {% if scans %}
+
+                    <form
+                        action="{{ url_for('main.clear_history') }}"
+                        method="POST"
+                        onsubmit="
+                            return confirm(
+                                'Are you sure you want to delete all scan history?'
+                            );
+                        "
+                    >
+
+                        <button
+                            type="submit"
+                            class="btn btn-outline-danger"
+                        >
+                            <i class="bi bi-trash"></i>
+                            Clear History
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             EMPTY STATE
+        =================================================== -->
+
+        {% if not scans %}
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body text-center py-5">
+
+                    <div class="empty-history-icon mb-4">
+
+                        <i class="bi bi-clock-history"></i>
+
+                    </div>
+
+                    <h3 class="fw-bold">
+                        No scans yet
+                    </h3>
+
+                    <p class="text-secondary mb-4">
+                        Your food scans will appear here after
+                        you analyze your first image.
+                    </p>
+
+                    <a
+                        href="{{ url_for('main.index') }}"
+                        class="btn btn-success"
+                    >
+
+                        <i class="bi bi-camera"></i>
+
+                        Scan Your First Food
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+
+        <!-- ==================================================
+             SCAN COUNT
+        =================================================== -->
+
+        <div class="mb-4">
+
+            <span class="text-secondary">
+                <i class="bi bi-bar-chart"></i>
+
+                {{ scans|length }}
+
+                {% if scans|length == 1 %}
+                    scan
+                {% else %}
+                    scans
+                {% endif %}
+
+            </span>
+
+        </div>
+
+
+        <!-- ==================================================
+             HISTORY CARDS
+        =================================================== -->
+
+        <div class="row g-4">
+
+            {% for scan in scans %}
+
+                <div class="col-md-6 col-xl-4">
+
+                    <div class="card history-card border-0 shadow-sm h-100">
+
+                        <!-- ==========================================
+                             IMAGE
+                        =========================================== -->
+
+                        <div class="history-image-wrapper">
+
+                            <img
+                                src="{{ url_for(
+                                    'main.uploaded_file',
+                                    filename=scan['image_name']
+                                ) }}"
+                                alt="{{ scan['prediction'] }}"
+                                class="history-image"
+                            >
+
+                            <span class="history-confidence">
+
+                                {{ "%.1f"|format(
+                                    scan['confidence']
+                                ) }}%
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- ==========================================
+                             CARD BODY
+                        =========================================== -->
+
+                        <div class="card-body p-4">
+
+                            <div class="d-flex justify-content-between
+                                        align-items-start mb-3">
+
+                                <div>
+
+                                    <h5 class="fw-bold mb-1">
+
+                                        {{ scan['prediction'] }}
+
+                                    </h5>
+
+                                    <small class="text-secondary">
+
+                                        <i class="bi bi-calendar3"></i>
+
+                                        {{ scan['scan_time'] }}
+
+                                    </small>
+
+                                </div>
+
+
+                                <!-- HEALTH BADGE -->
+
+                                {% set health =
+                                    scan['health_score']|lower
+                                %}
+
+                                {% if health == "healthy" %}
+
+                                    <span class="badge bg-success">
+                                        Healthy
+                                    </span>
+
+                                {% elif health == "moderate" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Moderate
+                                    </span>
+
+                                {% elif health == "unhealthy" %}
+
+                                    <span class="badge bg-danger">
+                                        Unhealthy
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        Unknown
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- ==========================================
+                                 NUTRITION SUMMARY
+                            =========================================== -->
+
+                            <div class="row g-2 mb-3">
+
+                                <div class="col-6">
+
+                                    <div class="history-stat">
+
+                                        <span>
+                                            Calories
+                                        </span>
+
+                                        <strong>
+                                            {{ scan['calories'] }}
+                                            <small>kcal</small>
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-6">
+
+                                    <div class="history-stat">
+
+                                        <span>
+                                            Protein
+                                        </span>
+
+                                        <strong>
+                                            {{ scan['protein'] }}
+                                            <small>g</small>
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-6">
+
+                                    <div class="history-stat">
+
+                                        <span>
+                                            Carbs
+                                        </span>
+
+                                        <strong>
+                                            {{ scan['carbs'] }}
+                                            <small>g</small>
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-6">
+
+                                    <div class="history-stat">
+
+                                        <span>
+                                            Fiber
+                                        </span>
+
+                                        <strong>
+                                            {{ scan['fiber'] }}
+                                            <small>g</small>
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ==========================================
+                                 ACTIONS
+                            =========================================== -->
+
+                            <div class="d-flex gap-2">
+
+                                <a
+                                    href="{{ url_for(
+                                        'main.history_detail',
+                                        scan_id=scan['id']
+                                    ) }}"
+                                    class="btn btn-outline-success
+                                           flex-grow-1"
+                                >
+
+                                    <i class="bi bi-eye"></i>
+
+                                    View
+
+                                </a>
+
+
+                                <form
+                                    action="{{ url_for(
+                                        'main.remove_history_item',
+                                        scan_id=scan['id']
+                                    ) }}"
+                                    method="POST"
+                                    onsubmit="
+                                        return confirm(
+                                            'Delete this scan?'
+                                        );
+                                    "
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-outline-danger"
+                                        title="Delete scan"
+                                    >
+
+                                        <i class="bi bi-trash"></i>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

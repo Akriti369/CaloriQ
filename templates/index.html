@@ -1,0 +1,1568 @@
+{% extends "base.html" %}
+
+{% block title %}
+CaloriQ | Scan. Analyze. Eat Smart.
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ==========================================================
+     HERO SECTION
+     ========================================================== -->
+
+<section class="hero-section">
+
+    <!-- ==========================================================
+         DECORATIVE VEGETABLES
+         ========================================================== -->
+
+    <div class="hero-decoration decoration-left">
+        <span class="food-leaf leaf-one">🥬</span>
+        <span class="food-leaf leaf-two">🌿</span>
+        <span class="food-leaf leaf-three">🍃</span>
+    </div>
+
+    <div class="hero-decoration decoration-right">
+        <span class="food-leaf leaf-four">🥦</span>
+        <span class="food-leaf leaf-five">🥬</span>
+    </div>
+
+
+    <!-- ==========================================================
+         CALORIQ BRAND
+         ========================================================== -->
+
+    <div class="caloriq-hero">
+
+        <div class="caloriq-logo">
+            Calori<span>Q</span>
+        </div>
+
+        <h1>
+            Scan. Analyze. Eat Smart.
+        </h1>
+
+        <p>
+            Upload a photo of your meal and get instant nutrition
+            insights and calorie information.
+        </p>
+
+    </div>
+
+
+    <!-- ==========================================================
+         UPLOAD AREA
+         ========================================================== -->
+
+    <div class="upload-wrapper">
+
+        <div
+            class="upload-box"
+            id="dropZone"
+        >
+
+            <form
+                id="uploadForm"
+                action="{{ url_for('main.scan') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <!-- GALLERY INPUT -->
+
+                <input
+                    type="file"
+                    id="galleryInput"
+                    name="food_image"
+                    accept=".jpg,.jpeg,.png,.bmp,.webp,image/*"
+                    hidden
+                >
+
+
+                <!-- CAMERA -->
+
+                <div
+                    id="cameraContainer"
+                    class="camera-container d-none"
+                >
+
+                    <video
+                        id="cameraVideo"
+                        class="camera-video"
+                        autoplay
+                        playsinline
+                    ></video>
+
+                    <canvas
+                        id="cameraCanvas"
+                        class="d-none"
+                    ></canvas>
+
+
+                    <div class="camera-actions">
+
+                        <button
+                            type="button"
+                            id="captureButton"
+                            class="upload-action primary-action"
+                        >
+
+                            <i class="bi bi-camera-fill"></i>
+
+                            <span>
+                                Capture Photo
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="closeCameraButton"
+                            class="upload-action secondary-action"
+                        >
+
+                            <i class="bi bi-x-circle"></i>
+
+                            <span>
+                                Cancel
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DEFAULT UPLOAD CONTENT -->
+
+                <div
+                    id="uploadContent"
+                    class="upload-content"
+                >
+
+                    <div class="camera-icon">
+                        <i class="bi bi-camera"></i>
+                    </div>
+
+
+                    <h2>
+                        Upload a photo of your food
+                    </h2>
+
+
+                    <p>
+                        Use camera or upload from gallery
+                    </p>
+
+
+                    <div class="upload-divider">
+                        <span>
+                            or
+                        </span>
+                    </div>
+
+
+                    <!-- UPLOAD ACTIONS -->
+
+                    <div class="upload-actions">
+
+                        <button
+                            type="button"
+                            id="cameraButton"
+                            class="upload-action primary-action"
+                        >
+
+                            <i class="bi bi-camera"></i>
+
+                            <span>
+                                Use Camera
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="galleryButton"
+                            class="upload-action secondary-action"
+                        >
+
+                            <i class="bi bi-upload"></i>
+
+                            <span>
+                                Upload from Gallery
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PREVIEW -->
+
+                <div
+                    id="previewContainer"
+                    class="preview-container d-none"
+                >
+
+                    <img
+                        id="imagePreview"
+                        src="#"
+                        alt="Selected food image"
+                        class="image-preview"
+                    >
+
+                    <div class="preview-info">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        <span>
+                            Image selected
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ERROR -->
+
+                <div
+                    id="fileError"
+                    class="alert alert-danger d-none"
+                    role="alert"
+                ></div>
+
+
+                <!-- ANALYZE BUTTON -->
+
+                <button
+                    type="submit"
+                    id="scanButton"
+                    class="analyze-button d-none"
+                >
+
+                    <span id="scanButtonText">
+
+                        <i class="bi bi-stars"></i>
+
+                        Analyze Food
+
+                    </span>
+
+
+                    <span
+                        id="scanSpinner"
+                        class="d-none"
+                    >
+
+                        <span
+                            class="spinner-border spinner-border-sm me-2"
+                        ></span>
+
+                        Analyzing...
+
+                    </span>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================================
+         WHAT YOU GET
+         ========================================================== -->
+
+    <section class="what-you-get">
+
+        <div class="section-heading">
+
+            <span></span>
+
+            <h2>
+                <i class="bi bi-leaf-fill"></i>
+                What you get
+            </h2>
+
+            <span></span>
+
+        </div>
+
+
+        <!-- ======================================================
+             BENEFITS GRID
+             ====================================================== -->
+
+        <div class="benefits-grid">
+
+
+            <!-- ==================================================
+                 CALORIES
+                 ================================================== -->
+
+            <button
+                type="button"
+                class="benefit-card"
+                data-bs-toggle="modal"
+                data-bs-target="#caloriesModal"
+            >
+
+                <div class="benefit-icon">
+                    <i class="bi bi-fire"></i>
+                </div>
+
+                <h3>
+                    Calories
+                </h3>
+
+                <p>
+                    Total energy provided by food
+                </p>
+
+                <span class="benefit-more">
+                    Learn more <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </button>
+
+
+            <!-- ==================================================
+                 MACROS
+                 ================================================== -->
+
+            <button
+                type="button"
+                class="benefit-card"
+                data-bs-toggle="modal"
+                data-bs-target="#macrosModal"
+            >
+
+                <div class="benefit-icon">
+                    <i class="bi bi-pie-chart-fill"></i>
+                </div>
+
+                <h3>
+                    Macros
+                </h3>
+
+                <p>
+                    Carbs, protein &amp; fats
+                </p>
+
+                <span class="benefit-more">
+                    Learn more <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </button>
+
+
+            <!-- ==================================================
+                 NUTRITION
+                 ================================================== -->
+
+            <button
+                type="button"
+                class="benefit-card"
+                data-bs-toggle="modal"
+                data-bs-target="#nutritionModal"
+            >
+
+                <div class="benefit-icon">
+                    <i class="bi bi-bar-chart-fill"></i>
+                </div>
+
+                <h3>
+                    Nutrition
+                </h3>
+
+                <p>
+                    Understanding your food better
+                </p>
+
+                <span class="benefit-more">
+                    Learn more <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </button>
+
+
+            <!-- ==================================================
+                 HEALTH INDICATOR
+                 ================================================== -->
+
+            <button
+                type="button"
+                class="benefit-card"
+                data-bs-toggle="modal"
+                data-bs-target="#healthModal"
+            >
+
+                <div class="benefit-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+
+                <h3>
+                    Health Indicator
+                </h3>
+
+                <p>
+                    Simple nutrition-based guidance
+                </p>
+
+                <span class="benefit-more">
+                    Learn more <i class="bi bi-arrow-right"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- ======================================================
+             TIP
+             ====================================================== -->
+
+        <div class="tip-box">
+
+            <div class="tip-icon">
+                <i class="bi bi-lightbulb"></i>
+            </div>
+
+            <p>
+
+                <strong>
+                    Tip:
+                </strong>
+
+                For best results, take a clear photo
+                in good lighting.
+
+            </p>
+
+            <i class="bi bi-leaf tip-leaf"></i>
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- ==========================================================
+     CALORIES MODAL
+     ========================================================== -->
+
+<div
+    class="modal fade"
+    id="caloriesModal"
+    tabindex="-1"
+    aria-labelledby="caloriesModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5
+                    class="modal-title fw-bold"
+                    id="caloriesModalLabel"
+                >
+
+                    <i class="bi bi-fire text-success me-2"></i>
+
+                    What are Calories?
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <p>
+                    Calories are a measure of the energy that food
+                    provides to your body.
+                </p>
+
+                <h6 class="fw-bold">
+                    Why does it matter?
+                </h6>
+
+                <p class="text-secondary">
+                    Your body uses energy for everyday activities,
+                    movement and normal body functions.
+                </p>
+
+                <h6 class="fw-bold">
+                    What will CaloriQ show?
+                </h6>
+
+                <p class="text-secondary mb-0">
+                    After identifying your food, CaloriQ displays
+                    its estimated calorie value. The value can vary
+                    depending on portion size and preparation method.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================================
+     MACROS MODAL
+     ========================================================== -->
+
+<div
+    class="modal fade"
+    id="macrosModal"
+    tabindex="-1"
+    aria-labelledby="macrosModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5
+                    class="modal-title fw-bold"
+                    id="macrosModalLabel"
+                >
+
+                    <i class="bi bi-pie-chart-fill text-success me-2"></i>
+
+                    What are Macros?
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <p>
+                    Macros, short for macronutrients, are nutrients
+                    that the body needs in relatively large amounts.
+                </p>
+
+                <h6 class="fw-bold">
+                    The three main macros
+                </h6>
+
+                <ul class="text-secondary">
+
+                    <li>
+                        <strong>Protein</strong> — supports growth
+                        and tissue repair.
+                    </li>
+
+                    <li>
+                        <strong>Carbohydrates</strong> — an important
+                        source of energy.
+                    </li>
+
+                    <li>
+                        <strong>Fat</strong> — provides energy and
+                        supports several body functions.
+                    </li>
+
+                </ul>
+
+                <p class="text-secondary mb-0">
+                    CaloriQ displays these values so you can understand
+                    the nutritional composition of the detected food.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================================
+     NUTRITION MODAL
+     ========================================================== -->
+
+<div
+    class="modal fade"
+    id="nutritionModal"
+    tabindex="-1"
+    aria-labelledby="nutritionModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5
+                    class="modal-title fw-bold"
+                    id="nutritionModalLabel"
+                >
+
+                    <i class="bi bi-bar-chart-fill text-success me-2"></i>
+
+                    Nutrition Information
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <p>
+                    Nutrition information helps you understand what
+                    nutrients are present in the food you are eating.
+                </p>
+
+                <h6 class="fw-bold">
+                    What can you see?
+                </h6>
+
+                <ul class="text-secondary">
+
+                    <li>Calories</li>
+
+                    <li>Protein</li>
+
+                    <li>Carbohydrates</li>
+
+                    <li>Fat</li>
+
+                    <li>Fiber</li>
+
+                    <li>Sugar</li>
+
+                </ul>
+
+                <h6 class="fw-bold">
+                    What should you do?
+                </h6>
+
+                <p class="text-secondary mb-0">
+                    Use these values to better understand your food
+                    choices and compare the nutritional composition
+                    of different foods.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================================
+     HEALTH INDICATOR MODAL
+     ========================================================== -->
+
+<div
+    class="modal fade"
+    id="healthModal"
+    tabindex="-1"
+    aria-labelledby="healthModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5
+                    class="modal-title fw-bold"
+                    id="healthModalLabel"
+                >
+
+                    <i class="bi bi-heart-pulse text-success me-2"></i>
+
+                    Health Indicator
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <p>
+                    CaloriQ uses nutritional information to provide
+                    a simple health indicator for the detected food.
+                </p>
+
+                <h6 class="fw-bold">
+                    What do the indicators mean?
+                </h6>
+
+                <div class="mb-3">
+
+                    <div class="d-flex align-items-center mb-2">
+
+                        <span
+                            class="rounded-circle me-2"
+                            style="
+                                width:12px;
+                                height:12px;
+                                background:#198754;
+                                display:inline-block;
+                            "
+                        ></span>
+
+                        <strong>Green — Better choice</strong>
+
+                    </div>
+
+                    <p class="text-secondary small ms-4 mb-0">
+                        Indicates a generally favorable nutritional
+                        profile based on the available information.
+                    </p>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <div class="d-flex align-items-center mb-2">
+
+                        <span
+                            class="rounded-circle me-2"
+                            style="
+                                width:12px;
+                                height:12px;
+                                background:#0d6efd;
+                                display:inline-block;
+                            "
+                        ></span>
+
+                        <strong>Blue — Moderate</strong>
+
+                    </div>
+
+                    <p class="text-secondary small ms-4 mb-0">
+                        Indicates that the food may be reasonable
+                        in moderation depending on the overall diet.
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <div class="d-flex align-items-center mb-2">
+
+                        <span
+                            class="rounded-circle me-2"
+                            style="
+                                width:12px;
+                                height:12px;
+                                background:#dc3545;
+                                display:inline-block;
+                            "
+                        ></span>
+
+                        <strong>Red — High / Limit</strong>
+
+                    </div>
+
+                    <p class="text-secondary small ms-4 mb-0">
+                        Indicates a nutritional characteristic that
+                        may warrant limiting, such as relatively
+                        high sugar content.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+    /* ==========================================================
+       ELEMENTS
+       ========================================================== */
+
+    const galleryInput =
+        document.getElementById("galleryInput");
+
+    const galleryButton =
+        document.getElementById("galleryButton");
+
+    const cameraButton =
+        document.getElementById("cameraButton");
+
+    const cameraContainer =
+        document.getElementById("cameraContainer");
+
+    const cameraVideo =
+        document.getElementById("cameraVideo");
+
+    const cameraCanvas =
+        document.getElementById("cameraCanvas");
+
+    const captureButton =
+        document.getElementById("captureButton");
+
+    const closeCameraButton =
+        document.getElementById("closeCameraButton");
+
+    const uploadForm =
+        document.getElementById("uploadForm");
+
+    const uploadContent =
+        document.getElementById("uploadContent");
+
+    const previewContainer =
+        document.getElementById("previewContainer");
+
+    const imagePreview =
+        document.getElementById("imagePreview");
+
+    const fileError =
+        document.getElementById("fileError");
+
+    const scanButton =
+        document.getElementById("scanButton");
+
+    const scanButtonText =
+        document.getElementById("scanButtonText");
+
+    const scanSpinner =
+        document.getElementById("scanSpinner");
+
+    const dropZone =
+        document.getElementById("dropZone");
+
+
+    /* ==========================================================
+       CAMERA STREAM
+       ========================================================== */
+
+    let cameraStream = null;
+
+
+    /* ==========================================================
+       SETTINGS
+       ========================================================== */
+
+    const MAX_FILE_SIZE =
+        10 * 1024 * 1024;
+
+
+    const ALLOWED_TYPES = [
+
+        "image/jpeg",
+        "image/png",
+        "image/bmp",
+        "image/webp"
+
+    ];
+
+
+    /* ==========================================================
+       SHOW ERROR
+       ========================================================== */
+
+    function showError(message) {
+
+        fileError.textContent =
+            message;
+
+        fileError.classList.remove(
+            "d-none"
+        );
+
+        scanButton.classList.add(
+            "d-none"
+        );
+
+    }
+
+
+    /* ==========================================================
+       CLEAR ERROR
+       ========================================================== */
+
+    function clearError() {
+
+        fileError.textContent =
+            "";
+
+        fileError.classList.add(
+            "d-none"
+        );
+
+    }
+
+
+    /* ==========================================================
+       HANDLE FILE
+       ========================================================== */
+
+    function handleFile(file) {
+
+        clearError();
+
+
+        if (!file) {
+            return;
+        }
+
+
+        /* TYPE VALIDATION */
+
+        if (
+            !ALLOWED_TYPES.includes(
+                file.type
+            )
+        ) {
+
+            showError(
+                "Please select a valid image file."
+            );
+
+            return;
+
+        }
+
+
+        /* SIZE VALIDATION */
+
+        if (
+            file.size >
+            MAX_FILE_SIZE
+        ) {
+
+            showError(
+                "Image size must be less than 10 MB."
+            );
+
+            return;
+
+        }
+
+
+        /* IMAGE PREVIEW */
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function (event) {
+
+                imagePreview.src =
+                    event.target.result;
+
+
+                uploadContent.classList.add(
+                    "d-none"
+                );
+
+
+                cameraContainer.classList.add(
+                    "d-none"
+                );
+
+
+                previewContainer.classList.remove(
+                    "d-none"
+                );
+
+
+                scanButton.classList.remove(
+                    "d-none"
+                );
+
+            };
+
+
+        reader.onerror =
+            function () {
+
+                showError(
+                    "Unable to read this image."
+                );
+
+            };
+
+
+        reader.readAsDataURL(
+            file
+        );
+
+    }
+
+
+    /* ==========================================================
+       START CAMERA
+       ========================================================== */
+
+    async function startCamera() {
+
+        clearError();
+
+
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ) {
+
+            showError(
+                "Camera access is not supported by this browser."
+            );
+
+            return;
+
+        }
+
+
+        try {
+
+            cameraStream =
+                await navigator.mediaDevices.getUserMedia({
+
+                    video: {
+
+                        facingMode: {
+                            ideal: "environment"
+                        }
+
+                    },
+
+                    audio: false
+
+                });
+
+
+            cameraVideo.srcObject =
+                cameraStream;
+
+
+            await cameraVideo.play();
+
+
+            uploadContent.classList.add(
+                "d-none"
+            );
+
+            previewContainer.classList.add(
+                "d-none"
+            );
+
+            scanButton.classList.add(
+                "d-none"
+            );
+
+            cameraContainer.classList.remove(
+                "d-none"
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Camera access error:",
+                error
+            );
+
+
+            if (
+                error.name ===
+                "NotAllowedError"
+            ) {
+
+                showError(
+                    "Camera permission was denied. Please allow camera access and try again."
+                );
+
+            }
+
+            else if (
+                error.name ===
+                "NotFoundError"
+            ) {
+
+                showError(
+                    "No camera was found on this device."
+                );
+
+            }
+
+            else {
+
+                showError(
+                    "Unable to access the camera."
+                );
+
+            }
+
+        }
+
+    }
+
+
+    /* ==========================================================
+       STOP CAMERA
+       ========================================================== */
+
+    function stopCamera() {
+
+        if (cameraStream) {
+
+            cameraStream
+                .getTracks()
+                .forEach(
+                    function (track) {
+
+                        track.stop();
+
+                    }
+                );
+
+            cameraStream =
+                null;
+
+        }
+
+
+        cameraVideo.srcObject =
+            null;
+
+    }
+
+
+    /* ==========================================================
+       CAMERA BUTTON
+       ========================================================== */
+
+    cameraButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            startCamera();
+
+        }
+    );
+
+
+    /* ==========================================================
+       CAPTURE PHOTO
+       ========================================================== */
+
+    captureButton.addEventListener(
+        "click",
+        function () {
+
+            if (!cameraStream) {
+
+                showError(
+                    "Camera is not active."
+                );
+
+                return;
+
+            }
+
+
+            if (
+                cameraVideo.videoWidth === 0 ||
+                cameraVideo.videoHeight === 0
+            ) {
+
+                showError(
+                    "Camera is still loading. Please try again."
+                );
+
+                return;
+
+            }
+
+
+            const width =
+                cameraVideo.videoWidth;
+
+            const height =
+                cameraVideo.videoHeight;
+
+
+            cameraCanvas.width =
+                width;
+
+            cameraCanvas.height =
+                height;
+
+
+            const context =
+                cameraCanvas.getContext(
+                    "2d"
+                );
+
+
+            context.drawImage(
+
+                cameraVideo,
+
+                0,
+                0,
+
+                width,
+                height
+
+            );
+
+
+            cameraCanvas.toBlob(
+
+                function (blob) {
+
+                    if (!blob) {
+
+                        showError(
+                            "Unable to capture the image."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const capturedFile =
+                        new File(
+
+                            [blob],
+
+                            "camera_food.jpg",
+
+                            {
+                                type:
+                                    "image/jpeg"
+                            }
+
+                        );
+
+
+                    const dataTransfer =
+                        new DataTransfer();
+
+
+                    dataTransfer.items.add(
+                        capturedFile
+                    );
+
+
+                    galleryInput.files =
+                        dataTransfer.files;
+
+
+                    stopCamera();
+
+
+                    handleFile(
+                        capturedFile
+                    );
+
+                },
+
+                "image/jpeg",
+
+                0.90
+
+            );
+
+        }
+    );
+
+
+    /* ==========================================================
+       CLOSE CAMERA
+       ========================================================== */
+
+    closeCameraButton.addEventListener(
+        "click",
+        function () {
+
+            stopCamera();
+
+
+            cameraContainer.classList.add(
+                "d-none"
+            );
+
+
+            uploadContent.classList.remove(
+                "d-none"
+            );
+
+
+            clearError();
+
+        }
+    );
+
+
+    /* ==========================================================
+       GALLERY BUTTON
+       ========================================================== */
+
+    galleryButton.addEventListener(
+        "click",
+        function (event) {
+
+            event.preventDefault();
+
+            galleryInput.click();
+
+        }
+    );
+
+
+    /* ==========================================================
+       GALLERY FILE
+       ========================================================== */
+
+    galleryInput.addEventListener(
+        "change",
+        function () {
+
+            if (
+                this.files.length === 0
+            ) {
+
+                return;
+
+            }
+
+
+            handleFile(
+                this.files[0]
+            );
+
+        }
+    );
+
+
+    /* ==========================================================
+       DRAG OVER
+       ========================================================== */
+
+    dropZone.addEventListener(
+        "dragover",
+        function (event) {
+
+            event.preventDefault();
+
+            dropZone.classList.add(
+                "drag-over"
+            );
+
+        }
+    );
+
+
+    /* ==========================================================
+       DRAG LEAVE
+       ========================================================== */
+
+    dropZone.addEventListener(
+        "dragleave",
+        function () {
+
+            dropZone.classList.remove(
+                "drag-over"
+            );
+
+        }
+    );
+
+
+    /* ==========================================================
+       DROP
+       ========================================================== */
+
+    dropZone.addEventListener(
+        "drop",
+        function (event) {
+
+            event.preventDefault();
+
+
+            dropZone.classList.remove(
+                "drag-over"
+            );
+
+
+            const files =
+                event.dataTransfer.files;
+
+
+            if (
+                files.length === 0
+            ) {
+
+                return;
+
+            }
+
+
+            const file =
+                files[0];
+
+
+            const dataTransfer =
+                new DataTransfer();
+
+
+            dataTransfer.items.add(
+                file
+            );
+
+
+            galleryInput.files =
+                dataTransfer.files;
+
+
+            handleFile(
+                file
+            );
+
+        }
+    );
+
+
+    /* ==========================================================
+       FORM SUBMIT
+       ========================================================== */
+
+    uploadForm.addEventListener(
+        "submit",
+        function (event) {
+
+            if (
+                !galleryInput.files ||
+                galleryInput.files.length === 0
+            ) {
+
+                event.preventDefault();
+
+
+                showError(
+                    "Please select or capture a food image first."
+                );
+
+
+                return;
+
+            }
+
+
+            scanButton.disabled =
+                true;
+
+
+            scanButtonText.classList.add(
+                "d-none"
+            );
+
+
+            scanSpinner.classList.remove(
+                "d-none"
+            );
+
+        }
+    );
+
+
+    /* ==========================================================
+       CLEANUP CAMERA
+       ========================================================== */
+
+    window.addEventListener(
+        "beforeunload",
+        function () {
+
+            stopCamera();
+
+        }
+    );
+
+
+});
+
+</script>
+
+{% endblock %}

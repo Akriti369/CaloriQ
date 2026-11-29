@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+clean_dataset_22cls/
+backup_weights/
+uploads/
+foodscanner.db
+*.zip
+runs/caloriq_22cls_run/weights/
+Ultralytics/
+.DS_Store

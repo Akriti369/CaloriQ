@@ -1,0 +1,1398 @@
+/* ==========================================================
+   CALORIQ - FOODSCANNER
+   Main Website Styles
+   ========================================================== */
+
+
+/* ==========================================================
+   VARIABLES
+   ========================================================== */
+
+:root {
+    --navy: #0d285b;
+
+    --blue: #1769c2;
+    --blue-dark: #0f5cab;
+    --blue-light: #e8f2ff;
+
+    --green: #4f963f;
+    --green-dark: #367d2e;
+    --green-light: #edf7eb;
+
+    --background: #f3f8ff;
+
+    --white: #ffffff;
+
+    --text: #102653;
+    --muted: #53627b;
+
+    --border: #c9d9ee;
+
+    --shadow:
+        0 10px 35px rgba(35, 78, 130, 0.10);
+
+    --shadow-hover:
+        0 14px 40px rgba(35, 78, 130, 0.16);
+
+    --radius: 20px;
+}
+
+
+/* ==========================================================
+   GLOBAL
+   ========================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #ffffff 0%,
+            #f3f8ff 55%,
+            #edf5ff 100%
+        );
+
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+.main-content {
+    min-height: calc(100vh - 80px);
+}
+
+
+/* ==========================================================
+   NAVBAR
+   ========================================================== */
+
+.navbar-brand {
+    color: var(--navy) !important;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 2rem;
+
+    font-weight: 600;
+
+    letter-spacing: -1px;
+}
+
+.navbar-brand .brand-q {
+    color: var(--green);
+}
+
+
+/* ==========================================================
+   HERO SECTION
+   ========================================================== */
+
+.hero-section {
+    position: relative;
+
+    min-height: auto;
+
+    padding-top: 28px !important;
+    padding-bottom: 25px !important;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   CALORIQ MAIN BRAND
+   ========================================================== */
+
+.caloriq-hero {
+    position: relative;
+
+    z-index: 3;
+
+    text-align: center;
+}
+
+.caloriq-logo {
+    margin: 0 0 8px;
+
+    color: var(--navy);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(5rem, 8vw, 7rem);
+
+    font-weight: 600;
+
+    line-height: 0.95;
+
+    letter-spacing: -4px;
+}
+
+.caloriq-logo span {
+    color: var(--green);
+}
+
+
+/* ==========================================================
+   SCAN. ANALYZE. EAT SMART.
+   ========================================================== */
+
+.caloriq-hero h1 {
+    margin: 8px 0 8px;
+
+    color: var(--navy);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 1.35rem;
+
+    font-weight: 500;
+
+    letter-spacing: -0.3px;
+
+    line-height: 1.2;
+}
+
+
+/* ==========================================================
+   HERO DESCRIPTION
+   ========================================================== */
+
+.caloriq-hero p {
+    max-width: 620px;
+
+    margin: 0 auto;
+
+    color: #182845;
+
+    font-size: 0.95rem;
+
+    line-height: 1.45;
+}
+
+
+/* Hide old hero elements */
+
+.hero-section .badge {
+    display: none;
+}
+
+
+/* ==========================================================
+   UPLOAD WRAPPER
+   ========================================================== */
+
+.upload-wrapper {
+    position: relative;
+
+    z-index: 3;
+
+    width: 100%;
+
+    max-width: 780px;
+
+    margin: 32px auto 0;
+}
+
+
+/* ==========================================================
+   UPLOAD BOX
+   ========================================================== */
+
+.upload-box {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 300px;
+
+    padding: 28px 45px;
+
+    border: 2px dashed var(--blue);
+
+    border-radius: 22px;
+
+    background:
+        rgba(255, 255, 255, 0.86);
+
+    box-shadow:
+        0 5px 25px rgba(35, 78, 130, 0.04);
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.upload-box:hover {
+    background: #ffffff;
+
+    border-color: var(--blue);
+
+    box-shadow: var(--shadow);
+}
+
+.upload-box.drag-over {
+    background: var(--blue-light);
+
+    border-color: var(--blue);
+
+    transform: scale(1.005);
+}
+
+
+/* ==========================================================
+   UPLOAD CONTENT
+   ========================================================== */
+
+.upload-content {
+    width: 100%;
+
+    text-align: center;
+}
+
+
+/* ==========================================================
+   CAMERA ICON
+   ========================================================== */
+
+.camera-icon {
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 14px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--blue-light);
+
+    color: var(--blue);
+
+    font-size: 2.5rem;
+}
+
+
+/* ==========================================================
+   UPLOAD TEXT
+   ========================================================== */
+
+.upload-content h2 {
+    margin: 0 0 5px;
+
+    color: var(--navy);
+
+    font-size: 1.15rem;
+
+    font-weight: 700;
+}
+
+.upload-content p {
+    margin: 0 0 15px;
+
+    color: var(--muted);
+
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================================
+   OR DIVIDER
+   ========================================================== */
+
+.upload-divider {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    max-width: 345px;
+
+    margin: 18px auto;
+
+    color: #66758d;
+
+    font-size: 0.9rem;
+}
+
+.upload-divider::before,
+.upload-divider::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: #d7e0ec;
+}
+
+
+/* ==========================================================
+   UPLOAD ACTIONS
+   CAMERA + GALLERY SIDE BY SIDE
+   ========================================================== */
+
+.upload-actions {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: nowrap;
+}
+
+
+/* ==========================================================
+   UPLOAD BUTTON
+   ========================================================== */
+
+.upload-action {
+    width: 280px;
+
+    max-width: 48%;
+
+    height: 48px;
+
+    margin: 5px 0;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    border-radius: 25px;
+
+    font-size: 0.95rem;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    vertical-align: middle;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+/* ==========================================================
+   CAMERA BUTTON
+   ========================================================== */
+
+.primary-action {
+    background: var(--blue);
+
+    color: #ffffff;
+
+    border: 2px solid var(--blue);
+}
+
+.primary-action:hover {
+    background: var(--blue-dark);
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(23, 105, 194, 0.22);
+}
+
+
+/* ==========================================================
+   GALLERY BUTTON
+   ========================================================== */
+
+.secondary-action {
+    background: #ffffff;
+
+    color: var(--blue);
+
+    border: 2px solid var(--blue);
+}
+
+.secondary-action:hover {
+    background: var(--blue-light);
+
+    color: var(--blue);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(23, 105, 194, 0.10);
+}
+
+
+/* ==========================================================
+   ANALYZE BUTTON
+   ========================================================== */
+
+#scanButton {
+    width: 100%;
+
+    max-width: 560px;
+
+    min-height: 52px;
+
+    margin: 18px auto 0;
+
+    display: block;
+
+    border: 0;
+
+    border-radius: 28px;
+
+    background: var(--blue);
+
+    color: #ffffff;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#scanButton:hover {
+    background: var(--blue-dark);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(23, 105, 194, 0.22);
+}
+
+#scanButton:disabled {
+    opacity: 0.75;
+
+    cursor: wait;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+
+/* ==========================================================
+   IMAGE PREVIEW
+   ========================================================== */
+
+.preview-container {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 480px;
+
+    margin: auto;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.image-preview {
+    width: 100%;
+
+    max-height: 390px;
+
+    object-fit: contain;
+
+    display: block;
+
+    background: #f1f5fa;
+}
+
+.preview-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 15px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(8, 28, 62, 0.82)
+        );
+}
+
+.preview-info {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px;
+
+    color: var(--green-dark);
+
+    background: var(--green-light);
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   WHAT YOU GET
+   ========================================================== */
+
+.what-you-get {
+    position: relative;
+
+    z-index: 3;
+
+    width: 100%;
+
+    max-width: 1150px;
+
+    margin: 32px auto 0;
+
+    padding: 0 20px 20px;
+
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   SECTION HEADING
+   ========================================================== */
+
+.section-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    margin: 0;
+
+    color: var(--navy);
+
+    font-size: 1.35rem;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.section-heading h2 i {
+    color: var(--green);
+
+    font-size: 0.95rem;
+}
+
+.section-heading span {
+    width: 75px;
+
+    height: 1px;
+
+    border-top: 2px dotted #d5dfeb;
+}
+
+
+/* ==========================================================
+   BENEFIT GRID
+   ========================================================== */
+
+.benefits-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+/* ==========================================================
+   BENEFIT CARD
+   ========================================================== */
+
+.benefit-card {
+    min-height: 180px;
+
+    padding: 24px 16px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe4ef;
+
+    border-radius: 16px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(35, 78, 130, 0.12);
+}
+
+
+/* ==========================================================
+   BENEFIT ICON
+   ========================================================== */
+
+.benefit-icon {
+    width: 62px;
+    height: 62px;
+
+    margin-bottom: 14px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--blue-light);
+
+    color: var(--blue);
+
+    font-size: 1.7rem;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   BENEFIT TEXT
+   ========================================================== */
+
+.benefit-card h3 {
+    margin: 0 0 7px;
+
+    color: var(--navy);
+
+    font-size: 1rem;
+
+    font-weight: 600;
+}
+
+.benefit-card p {
+    max-width: 190px;
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 0.86rem;
+
+    line-height: 1.45;
+}
+
+
+/* ==========================================================
+   TIP BOX
+   ========================================================== */
+
+.tip-box {
+    width: 100%;
+
+    max-width: 620px;
+
+    margin: 28px auto 40px;
+
+    padding: 13px 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    border: 1px solid #d5e6d2;
+
+    border-radius: 15px;
+
+    background: var(--green-light);
+
+    color: var(--navy);
+
+    box-sizing: border-box;
+}
+
+.tip-box i {
+    color: var(--green);
+
+    font-size: 1.5rem;
+
+    flex-shrink: 0;
+}
+
+.tip-box p {
+    margin: 0;
+
+    font-size: 0.86rem;
+}
+
+.tip-leaf {
+    margin-left: auto;
+
+    color: var(--green);
+
+    font-size: 1.7rem;
+}
+
+
+/* ==========================================================
+   DECORATIVE BACKGROUND - SUBTLE MANDALA STYLE
+   ========================================================== */
+
+.hero-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    top: -100px;
+    left: -100px;
+
+    border: 2px solid rgba(23, 105, 194, 0.10);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 22px rgba(23, 105, 194, 0.025),
+        0 0 0 45px rgba(23, 105, 194, 0.018);
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.hero-section::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -145px;
+    bottom: -145px;
+
+    border: 2px solid rgba(23, 105, 194, 0.08);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 25px rgba(23, 105, 194, 0.022),
+        0 0 0 50px rgba(23, 105, 194, 0.015);
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* ==========================================================
+   DECORATIVE VEGETABLES
+   ========================================================== */
+
+.hero-decoration {
+    position: absolute;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================================
+   LEFT VEGETABLES
+   ========================================================== */
+
+.decoration-left {
+    left: 18px;
+
+    bottom: 330px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.decoration-left .food-leaf {
+    display: block;
+
+    font-size: 6rem;
+
+    line-height: 1;
+
+    filter:
+        drop-shadow(
+            0 10px 14px rgba(35, 78, 60, 0.16)
+        );
+}
+
+.leaf-one {
+    transform: rotate(-20deg);
+}
+
+.leaf-two {
+    transform: rotate(18deg);
+
+    margin-left: 55px;
+}
+
+.leaf-three {
+    transform: rotate(-10deg);
+
+    margin-left: 15px;
+}
+
+
+/* ==========================================================
+   RIGHT VEGETABLES
+   ========================================================== */
+
+.decoration-right {
+    right: 18px;
+
+    top: 430px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 18px;
+}
+
+.decoration-right .food-leaf {
+    display: block;
+
+    font-size: 6rem;
+
+    line-height: 1;
+
+    filter:
+        drop-shadow(
+            0 10px 14px rgba(35, 78, 60, 0.16)
+        );
+}
+
+.leaf-four {
+    transform: rotate(12deg);
+}
+
+.leaf-five {
+    transform: rotate(-15deg);
+}
+
+
+/* ==========================================================
+   RESULT PAGE
+   ========================================================== */
+
+.result-section {
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #ffffff,
+            #f3f8ff
+        );
+}
+
+.result-card {
+    border: 1px solid #dbe4ef !important;
+
+    border-radius: 20px !important;
+
+    box-shadow: var(--shadow) !important;
+}
+
+.result-image-wrapper {
+    border-radius: 15px;
+
+    background: #edf4fc;
+}
+
+.prediction-box {
+    background: var(--green-light);
+
+    border-radius: 18px;
+}
+
+.prediction-icon {
+    background: #e3f0ff;
+
+    color: var(--blue);
+}
+
+
+/* ==========================================================
+   NUTRITION CARDS
+   ========================================================== */
+
+.nutrition-card {
+    background: #ffffff;
+
+    border: 1px solid #dce5ef;
+
+    border-radius: 15px;
+}
+
+.nutrition-card i {
+    color: var(--blue);
+}
+
+
+/* ==========================================================
+   HEALTH
+   ========================================================== */
+
+.health-status.healthy {
+    background: var(--green-light);
+
+    color: var(--green-dark);
+}
+
+
+/* ==========================================================
+   HISTORY
+   ========================================================== */
+
+.history-card {
+    border: 1px solid #dbe4ef !important;
+
+    border-radius: 18px !important;
+
+    box-shadow: var(--shadow) !important;
+}
+
+.history-card:hover {
+    box-shadow: var(--shadow-hover) !important;
+}
+
+
+/* ==========================================================
+   ABOUT
+   ========================================================== */
+
+.about-section {
+    background:
+        radial-gradient(
+            circle at top,
+            #ffffff,
+            #f3f8ff
+        );
+}
+
+.about-step {
+    padding: 25px;
+}
+
+.step-number {
+    background: var(--blue);
+}
+
+.about-icon {
+    color: var(--green);
+}
+
+
+/* ==========================================================
+   ALERTS
+   ========================================================== */
+
+.alert {
+    border-radius: 15px;
+}
+
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+footer {
+    background: var(--navy) !important;
+}
+
+
+/* ==========================================================
+   NATURAL DARK MODE (WARM CHARCOAL + MUTED SAGE)
+   ========================================================== */
+
+[data-theme="dark"] html,
+[data-theme="dark"] body,
+[data-theme="dark"] .hero-section,
+[data-theme="dark"] .result-section,
+[data-theme="dark"] .about-section {
+    background: #121514 !important;
+    color: #e9ece8 !important;
+}
+
+[data-theme="dark"] .navbar-brand,
+[data-theme="dark"] .caloriq-logo,
+[data-theme="dark"] .caloriq-hero h1,
+[data-theme="dark"] .upload-content h2,
+[data-theme="dark"] .section-heading h2,
+[data-theme="dark"] .benefit-card h3 {
+    color: #f0f3ef !important;
+}
+
+[data-theme="dark"] .caloriq-hero p,
+[data-theme="dark"] .upload-content p,
+[data-theme="dark"] .upload-divider,
+[data-theme="dark"] .benefit-card p {
+    color: #a6afa8 !important;
+}
+
+[data-theme="dark"] .upload-box {
+    background: #181c1a !important;
+    border-color: #3a4a40 !important;
+    box-shadow: none !important;
+}
+
+[data-theme="dark"] .upload-box:hover,
+[data-theme="dark"] .upload-box.drag-over {
+    background: #1d221f !important;
+    border-color: #5a8f63 !important;
+}
+
+[data-theme="dark"] .camera-icon,
+[data-theme="dark"] .benefit-icon {
+    background: #1f2722 !important;
+    color: #77b882 !important;
+}
+
+[data-theme="dark"] .secondary-action {
+    background: #181d1a !important;
+    color: #dce4de !important;
+    border-color: #3b4740 !important;
+}
+
+[data-theme="dark"] .secondary-action:hover {
+    background: #212824 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .benefit-card,
+[data-theme="dark"] .nutrition-card,
+[data-theme="dark"] .result-card,
+[data-theme="dark"] .history-card {
+    background: #181c1a !important;
+    border-color: #28302c !important;
+    color: #e9ece8 !important;
+    box-shadow: none !important;
+}
+
+[data-theme="dark"] .tip-box,
+[data-theme="dark"] .prediction-box,
+[data-theme="dark"] .preview-info {
+    background: #17211b !important;
+    border-color: #273b2e !important;
+    color: #d6e6da !important;
+}
+
+[data-theme="dark"] .result-image-wrapper,
+[data-theme="dark"] .image-preview {
+    background: #141816 !important;
+    border-color: #28302c !important;
+}
+
+[data-theme="dark"] .prediction-icon {
+    background: #1f2722 !important;
+    color: #77b882 !important;
+}
+
+[data-theme="dark"] .section-heading span,
+[data-theme="dark"] .upload-divider::before,
+[data-theme="dark"] .upload-divider::after {
+    border-color: #2b332e !important;
+    background: #2b332e !important;
+}
+
+[data-theme="dark"] footer {
+    background: #0e1110 !important;
+    border-top: 1px solid #222925;
+}
+
+
+/* ==========================================================
+   MOBILE / TABLET
+   ========================================================== */
+
+@media (max-width: 900px) {
+
+    .caloriq-logo {
+        font-size: 5rem;
+    }
+
+    .caloriq-hero h1 {
+        font-size: 1.25rem;
+    }
+
+    .benefits-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .decoration-left {
+        left: -5px;
+
+        bottom: 280px;
+    }
+
+    .decoration-right {
+        right: -5px;
+
+        top: 400px;
+    }
+
+    .decoration-left .food-leaf,
+    .decoration-right .food-leaf {
+        font-size: 4.5rem;
+    }
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    .hero-section {
+        padding-top: 20px !important;
+    }
+
+    .caloriq-logo {
+        font-size: 4rem;
+
+        letter-spacing: -2px;
+    }
+
+    .caloriq-hero h1 {
+        font-size: 1.15rem;
+    }
+
+    .caloriq-hero p {
+        padding: 0 15px;
+
+        font-size: 0.9rem;
+    }
+
+    .upload-wrapper {
+        margin-top: 28px;
+
+        padding: 0 15px;
+    }
+
+    .upload-box {
+        min-height: 280px;
+
+        padding: 22px 18px;
+    }
+
+    .camera-icon {
+        width: 75px;
+        height: 75px;
+
+        font-size: 2.2rem;
+    }
+
+    .upload-content h2 {
+        font-size: 1.05rem;
+    }
+
+    .upload-content p {
+        font-size: 0.85rem;
+    }
+
+
+    /* Buttons become vertical on small screens */
+
+    .upload-actions {
+        flex-direction: column;
+
+        gap: 4px;
+    }
+
+    .upload-action {
+        width: 100%;
+
+        max-width: 330px;
+    }
+
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .what-you-get {
+        margin-top: 28px;
+
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .section-heading {
+        gap: 10px;
+    }
+
+    .section-heading span {
+        width: 35px;
+    }
+
+    .tip-box {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    /* Hide decorations on very small screens */
+
+    .hero-decoration {
+        display: none;
+    }
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition: none !important;
+
+        animation: none !important;
+    }
+}
+/* ==========================================================
+   CAMERA PREVIEW
+   ========================================================== */
+
+.camera-container {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+}
+
+.camera-video {
+    width: 100%;
+    max-width: 520px;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+    margin: 0 auto 20px;
+    background: #111;
+}
+
+.camera-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.camera-actions .upload-action {
+    cursor: pointer;
+}

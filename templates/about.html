@@ -1,0 +1,573 @@
+{% extends "base.html" %}
+
+{% block title %}
+CaloriQ | About
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .about-intro {
+    max-width: 680px;
+  }
+
+  .tech-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tech-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    background: #f6fbf7;
+    border: 1px solid #d9ede0;
+    font-weight: 500;
+  }
+
+  [data-theme="dark"] .tech-item {
+    background: #1d2d24 !important;
+    border-color: #2b4235 !important;
+    color: #f1f5f9 !important;
+  }
+
+  [data-theme="dark"] .tech-item .badge {
+    background-color: #263b30 !important;
+    color: #bbf7d0 !important;
+  }
+
+  [data-theme="dark"] .about-section .alert-warning {
+    background-color: #2c2414 !important;
+    color: #fde68a !important;
+    border: 1px solid #52411d !important;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="about-section py-5">
+
+    <div class="container">
+
+        <!-- ==================================================
+             HEADER
+        =================================================== -->
+
+        <div class="text-center mb-5">
+
+            <span class="badge bg-success-subtle text-success mb-2">
+                <i class="bi bi-info-circle"></i>
+                About CaloriQ
+            </span>
+
+            <h1 class="display-5 fw-bold">
+                Making Food Analysis
+                <span class="text-success">Simple</span>
+            </h1>
+
+            <p class="lead text-secondary mx-auto about-intro">
+                CaloriQ uses computer vision and nutrition analysis
+                to detect Indian food items from plate images and provide
+                estimated macro and health insights.
+            </p>
+
+        </div>
+
+
+        <!-- ==================================================
+             HOW IT WORKS
+        =================================================== -->
+
+        <div class="card border-0 shadow-sm mb-5">
+
+            <div class="card-body p-4 p-md-5">
+
+                <h3 class="fw-bold text-center mb-5">
+                    How CaloriQ Works
+                </h3>
+
+                <div class="row g-4">
+
+                    <!-- STEP 1 -->
+
+                    <div class="col-md-4">
+
+                        <div class="about-step text-center">
+
+                            <div class="step-number">
+                                1
+                            </div>
+
+                            <i class="bi bi-cloud-arrow-up about-icon"></i>
+
+                            <h5 class="fw-bold mt-3">
+                                Upload
+                            </h5>
+
+                            <p class="text-secondary">
+                                Upload a clear image of the food or plate
+                                you want CaloriQ to analyze.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STEP 2 -->
+
+                    <div class="col-md-4">
+
+                        <div class="about-step text-center">
+
+                            <div class="step-number">
+                                2
+                            </div>
+
+                            <i class="bi bi-cpu about-icon"></i>
+
+                            <h5 class="fw-bold mt-3">
+                                YOLO Detection
+                            </h5>
+
+                            <p class="text-secondary">
+                                A YOLOv8-based computer vision model
+                                detects single or multiple Indian food
+                                classes with bounding boxes and confidence scores.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STEP 3 -->
+
+                    <div class="col-md-4">
+
+                        <div class="about-step text-center">
+
+                            <div class="step-number">
+                                3
+                            </div>
+
+                            <i class="bi bi-bar-chart about-icon"></i>
+
+                            <h5 class="fw-bold mt-3">
+                                Nutrition Analysis
+                            </h5>
+
+                            <p class="text-secondary">
+                                Detected items are matched with our 42-class
+                                nutrition dataset to compute calories, macros,
+                                health indicators, and pairing tips.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             TECHNOLOGY + AI MODEL
+        =================================================== -->
+
+        <div class="row g-4 mb-5">
+
+            <!-- TECHNOLOGY STACK -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <h4 class="fw-bold mb-4">
+                            <i class="bi bi-code-slash text-success"></i>
+                            Technology Stack
+                        </h4>
+
+                        <div class="tech-list">
+
+                            <!-- Python -->
+
+                            <div class="tech-item">
+
+                                <span>
+                                    <i class="bi bi-filetype-py me-2 text-success"></i>
+                                    Python
+                                </span>
+
+                                <span class="badge bg-light text-dark">
+                                    Backend
+                                </span>
+
+                            </div>
+
+
+                            <!-- Flask -->
+
+                            <div class="tech-item">
+
+                                <span>
+                                    <i class="bi bi-server me-2 text-success"></i>
+                                    Flask
+                                </span>
+
+                                <span class="badge bg-light text-dark">
+                                    Web Framework
+                                </span>
+
+                            </div>
+
+
+                            <!-- YOLO -->
+
+                            <div class="tech-item">
+
+                                <span>
+                                    <i class="bi bi-eye me-2 text-success"></i>
+                                    YOLOv8 (Ultralytics)
+                                </span>
+
+                                <span class="badge bg-light text-dark">
+                                    Computer Vision
+                                </span>
+
+                            </div>
+
+
+                            <!-- Nutrition Dataset -->
+
+                            <div class="tech-item">
+
+                                <span>
+                                    <i class="bi bi-file-earmark-spreadsheet me-2 text-success"></i>
+                                    Indian Nutrition Dataset (CSV)
+                                </span>
+
+                                <span class="badge bg-light text-dark">
+                                    Nutrition Engine
+                                </span>
+
+                            </div>
+
+
+                            <!-- SQLite -->
+
+                            <div class="tech-item">
+
+                                <span>
+                                    <i class="bi bi-database me-2 text-success"></i>
+                                    SQLite
+                                </span>
+
+                                <span class="badge bg-light text-dark">
+                                    Scan History DB
+                                </span>
+
+                            </div>
+
+
+                            <!-- Bootstrap & Chart.js -->
+
+                            <div class="tech-item">
+
+                                <span>
+                                    <i class="bi bi-bootstrap me-2 text-success"></i>
+                                    Bootstrap 5 &amp; Chart.js
+                                </span>
+
+                                <span class="badge bg-light text-dark">
+                                    Frontend &amp; Charts
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI MODEL -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <h4 class="fw-bold mb-4">
+                            <i class="bi bi-diagram-3 text-success"></i>
+                            AI Model
+                        </h4>
+
+                        <p class="text-secondary">
+                            CaloriQ uses a
+                            <strong>YOLOv8 object detection model</strong>
+                            to locate and classify Indian food items from uploaded images.
+                        </p>
+
+                        <p class="text-secondary">
+                            Trained across <strong>42 Indian food classes</strong>,
+                            the model draws bounding boxes around detected dishes
+                            and outputs confidence scores for single-item and
+                            multi-item plates.
+                        </p>
+
+                        <div class="alert alert-success-subtle border-0 mt-4">
+
+                            <i class="bi bi-lightbulb-fill text-success"></i>
+
+                            <strong>
+                                What happens after detection?
+                            </strong>
+
+                            <p class="mb-0 mt-1 text-secondary">
+                                Every detected item is passed to the CSV-backed
+                                nutrition calculator to aggregate calories, protein,
+                                carbs, fat, fiber, and sugar along with visual macro
+                                charts and health indicators.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             WHAT YOU CAN DO
+        =================================================== -->
+
+        <div class="card border-0 shadow-sm mb-5">
+
+            <div class="card-body p-4 p-md-5">
+
+                <h4 class="fw-bold text-center mb-4">
+                    What You Can Do
+                </h4>
+
+                <div class="row g-4">
+
+                    <!-- FOOD RECOGNITION -->
+
+                    <div class="col-md-6">
+
+                        <div class="d-flex">
+
+                            <i class="bi bi-check-circle-fill
+                                      text-success fs-4 me-3"></i>
+
+                            <div>
+
+                                <h6 class="fw-bold">
+                                    Multi-Item Food Detection
+                                </h6>
+
+                                <p class="text-secondary mb-0">
+                                    Detect single or multiple Indian food items
+                                    on a plate with bounding boxes and confidence scores.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- VISUAL INSIGHTS -->
+
+                    <div class="col-md-6">
+
+                        <div class="d-flex">
+
+                            <i class="bi bi-bar-chart-fill
+                                      text-success fs-4 me-3"></i>
+
+                            <div>
+
+                                <h6 class="fw-bold">
+                                    Macro Charts &amp; Health Indicator
+                                </h6>
+
+                                <p class="text-secondary mb-0">
+                                    Visualize Protein, Carbs, and Fat splits with
+                                    a Green, Blue, or Red health indicator.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NUTRITION -->
+
+                    <div class="col-md-6">
+
+                        <div class="d-flex">
+
+                            <i class="bi bi-heart-pulse-fill
+                                      text-success fs-4 me-3"></i>
+
+                            <div>
+
+                                <h6 class="fw-bold">
+                                    Complete Nutrition Breakdown
+                                </h6>
+
+                                <p class="text-secondary mb-0">
+                                    View estimated calories, protein, fat, carbs,
+                                    fiber, sugar content, and meal pairing tips.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HISTORY -->
+
+                    <div class="col-md-6">
+
+                        <div class="d-flex">
+
+                            <i class="bi bi-clock-history
+                                      text-success fs-4 me-3"></i>
+
+                            <div>
+
+                                <h6 class="fw-bold">
+                                    SQLite Scan History
+                                </h6>
+
+                                <p class="text-secondary mb-0">
+                                    Automatically save, revisit, and manage
+                                    previously analyzed meal scans.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             DEVELOPERS
+        =================================================== -->
+
+        <div class="card border-0 shadow-sm mb-5">
+
+            <div class="card-body p-4 p-md-5 text-center">
+
+                <i class="bi bi-people-fill text-success fs-1"></i>
+
+                <h4 class="fw-bold mt-3">
+                    Made by Akriti &amp; Divyank,Keshav
+                </h4>
+
+                <p class="text-secondary mb-0">
+                    CaloriQ is a B.Tech 5th Semester project combining
+                    computer vision, machine learning, and nutrition
+                    analysis to make everyday food insights accessible.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             DISCLAIMER
+        =================================================== -->
+
+        <div class="alert alert-warning border-0">
+
+            <div class="d-flex">
+
+                <i class="bi bi-exclamation-triangle-fill
+                          fs-4 me-3"></i>
+
+                <div>
+
+                    <strong>
+                        Important Disclaimer
+                    </strong>
+
+                    <p class="mb-0 mt-1">
+                        CaloriQ provides estimated nutrition
+                        information for educational and
+                        demonstration purposes. Results may vary
+                        depending on food type, ingredients,
+                        preparation method, and serving size.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             CTA
+        =================================================== -->
+
+        <div class="text-center mt-5">
+
+            <h4 class="fw-bold">
+                Ready to scan your food?
+            </h4>
+
+            <p class="text-secondary">
+                Upload an image and see what CaloriQ predicts.
+            </p>
+
+            <a
+                href="{{ url_for('main.index') }}"
+                class="btn btn-success btn-lg"
+            >
+
+                <i class="bi bi-camera"></i>
+
+                Start Scanning
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
