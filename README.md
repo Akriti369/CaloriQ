@@ -1,9 +1,6 @@
 
 ---
-title: CaloriQ – AI Food Nutrition Scanner
-sdk: docker
-app_port: 7860
-pinned: false
+CaloriQ – AI Food Nutrition Scanner
 ---
 
 <div align="center">
