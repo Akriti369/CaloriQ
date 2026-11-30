@@ -48,7 +48,7 @@ No local installation required.
 
 ---
 
-## 📸 Application Screenshots
+## 📸 Application 
 
 ### 01 — Homepage & Food Scanner
 
@@ -56,35 +56,24 @@ Upload a food image from your gallery or capture
 a meal using your device camera.
 
 <div align="center">
-  <img src="screenshots/homepage.jpg"
+  <img src="./homepage.jpg"
        alt="CaloriQ Homepage"
        width="800">
 </div>
 
-### 02 — AI Food Detection
+### 02 — AI Food Detection & Nutrition Analysis
 
 YOLO11s identifies food items using bounding boxes,
-class labels, and detection confidence scores.
+class labels, and detection confidence scores,
+along with estimated nutritional information.
 
 <div align="center">
-  <img src="screenshots/food-detection.jpg"
+  <img src="./food-detection.jpg"
        alt="CaloriQ Food Detection"
        width="650">
 </div>
 
-### 03 — Nutrition Analysis & Health Insights
-
-Explore estimated nutritional values, macronutrient
-distribution, health indicators, and food recommendations.
-
-<div align="center">
-  <img src="screenshots/nutrition-analysis.jpg"
-       alt="CaloriQ Nutrition Analysis"
-       width="650">
-</div>
-
 ---
-
 ## ✨ Key Features
 
 - AI-powered Indian food recognition
